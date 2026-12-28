@@ -1,28 +1,13 @@
 
-.SUFFIXES:
+# Build for Game Boy Advance with devkitARM/devkitPro
+TARGET      := roca
+BUILD       := build
+SOURCES     := .
+INCLUDES    := .
 
-ifeq ($(strip $(DEVKITARM)),)
-$(error DEVKITARM is not configured)
-endif
+CFLAGS      := -g -Wall -Wextra -O2 -mthumb -mthumb-interwork
+CXXFLAGS    := $(CFLAGS)
+LDFLAGS     := -g -mthumb -mthumb-interwork -specs=gba.specs -Wl,-Map,$(notdir $@).map
+LIBS        := -lgba
 
 include $(DEVKITARM)/gba_rules
-
-TARGET := roca
-BUILD := build
-SOURCES := .
-INCLUDES := .
-
-ARCH := -mthumb -mthumb-interwork
-
-CFLAGS := -g -Wall -O2 \
--mcpu=arm7tdmi -mtune=arm7tdmi \
-$(ARCH)
-
-CFLAGS += $(INCLUDE)
-
-ASFLAGS := -g $(ARCH)
-
-LDFLAGS := -g $(ARCH) -Wl,-Map,$(notdir $@).map
-
-LIBS := -lgba
-LIBDIRS := $(LIBGBA)
