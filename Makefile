@@ -1,5 +1,12 @@
-CC=$(DEVKITARM)/bin/arm-none-eabi-
-roca.gba: main.c
-	$(CC)gcc -mthumb -mthumb-interwork -O2 -specs=gba.specs main.c -o roca.elf
-	$(CC)objcopy -O binary roca.elf $@
-	$(DEVKITPRO)/tools/bin/gbafix $@
+# Build for Game Boy Advance with devkitARM/devkitPro
+TARGET      := roca
+BUILD       := build
+SOURCES     := .
+INCLUDES    := .
+
+CFLAGS      := -g -Wall -Wextra -O2 -mthumb -mthumb-interwork
+CXXFLAGS    := $(CFLAGS)
+LDFLAGS     := -g -mthumb -mthumb-interwork -specs=gba.specs -Wl,-Map,$(notdir $@).map
+LIBS        := -lgba
+
+include $(DEVKITARM)/gba_rules
